@@ -1,0 +1,11 @@
+__pycache__
+*.py[cod]
+.venv
+venv
+.git
+.idea
+.vscode
+*.tmp
+uploads
+outputs
+tmp

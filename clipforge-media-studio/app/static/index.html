@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>ClipForge — Audio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#101010;--panel2:#141414;--line:#262626;--muted:#858585;--text:#f2f2f2;--orange:#ff690d;--purple:#8c43ff;--pink:#e81d65;--blue:#6d85ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:13px;min-height:100vh}
+    button,input,select{font:inherit}button{color:inherit}.app{min-height:100vh;display:flex;flex-direction:column}.topbar{height:61px;flex-shrink:0;border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:18px;background:#0b0b0b}
+    .brand{width:37px;height:37px;border:1px solid #323232;border-radius:9px;display:grid;place-items:center;font-size:17px;font-weight:700;color:#fff}.brand span{color:#ff6a0d}.project-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:170px}.chevron{color:#777;font-size:11px}.top-actions{display:flex;align-items:center;gap:6px;margin:auto}.icon-button{width:35px;height:34px;background:transparent;border:0;border-radius:7px;display:grid;place-items:center;color:#aaa;cursor:pointer}.icon-button:hover{background:#242424;color:#fff}.icon-button svg{width:16px;height:16px}.icon-button.active{background:#fa650b;color:white;border-radius:50%}.top-right{display:flex;align-items:center;gap:9px}.avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,#d9e3ed,#656d79);color:#242424;display:grid;place-items:center;font-size:10px;font-weight:700}.share{border:1px solid #343434;border-radius:7px;padding:8px 11px;background:#111;font-size:11px;cursor:pointer}.share:hover{background:#1c1c1c}.save-status{font-size:10px;color:#777}
+    .workspace{padding:18px 20px 10px;display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:15px;flex:1;min-height:0}.timeline-panel{border:1px solid #272727;border-radius:12px;background:#0c0c0c;overflow:hidden;min-width:0;display:flex;flex-direction:column}.timeline-toolbar{height:49px;flex-shrink:0;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424}.timeline-toolbar h1{font-size:12px;font-weight:600;margin:0}.timeline-tools{display:flex;align-items:center;gap:7px}.subtle-button,.add-track{height:29px;padding:0 10px;border:1px solid #343434;border-radius:7px;background:#111;color:#c9c9c9;font-size:10px;cursor:pointer}.subtle-button:hover,.add-track:hover{border-color:#666;color:white}.add-track{border-color:#383838;border-radius:20px;padding:0 13px;color:white}.add-track strong{font-size:15px;font-weight:400;margin-right:5px}
+    .timeline-scroll{overflow:auto;position:relative;flex:1;min-height:300px;scrollbar-color:#333 #111;scrollbar-width:thin}.timeline-stage{position:relative;min-height:100%;}.ruler-row{display:flex;position:sticky;top:0;z-index:5;height:31px;background:#0b0b0b;border-bottom:1px solid #262626}.track-gutter{position:sticky;left:0;z-index:6;width:145px;flex:0 0 145px;background:#0c0c0c;border-right:1px solid #252525}.ruler{height:30px;position:relative;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--tick-width) - 1px),#292929 calc(var(--tick-width) - 1px),#292929 var(--tick-width));}.ruler-label{position:absolute;top:8px;transform:translateX(-50%);font:9px "DM Mono",monospace;color:#898989}.track-lanes{position:relative}.track-row{display:flex;position:relative;height:132px;border-bottom:1px solid #222}.track-gutter.row-gutter{display:flex;flex-direction:column;justify-content:space-between;padding:13px 10px 11px 13px}.track-id{display:flex;align-items:center;gap:7px;min-width:0}.grip{color:#545454;font-size:12px;cursor:grab}.track-name{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px}.track-actions{display:flex;align-items:center;gap:4px}.tiny-button{border:0;background:transparent;color:#777;font-size:9px;padding:3px 4px;cursor:pointer}.tiny-button:hover,.tiny-button.enabled{color:#fff}.track-volume{width:71px;height:3px;accent-color:#c6c6c6;cursor:pointer}.remove-track{margin-left:auto;font-size:13px;color:#666}.track-lane{height:132px;position:relative;background-color:#080808;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 39px,#171717 40px,#171717 41px)}.clip{height:101px;position:absolute;top:15px;border:1px solid var(--clip-color);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--clip-color) 12%,#080808),color-mix(in srgb,var(--clip-color) 20%,#080808));overflow:hidden;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--clip-color) 16%,transparent)}.clip:active{cursor:grabbing}.clip.selected{box-shadow:0 0 0 1px var(--clip-color),inset 0 0 0 1px color-mix(in srgb,var(--clip-color) 16%,transparent)}.clip.muted{opacity:.42}.wave-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.clip-name{position:absolute;left:7px;top:5px;max-width:calc(100% - 14px);padding:3px 7px;border-radius:12px;background:var(--clip-color);color:white;font-size:9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}.clip-placeholder{position:absolute;inset:26px 8px 6px;display:flex;align-items:center;justify-content:center;color:#777;font-size:10px}
+    .playhead{position:absolute;z-index:4;top:0;bottom:0;width:1px;background:#ff4b32;pointer-events:none;box-shadow:0 0 6px #ff432b55}.playhead:before{content:"";position:absolute;top:0;left:-5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #ff4b32}.empty-timeline{position:absolute;inset:50px 20px 20px 165px;display:grid;place-items:center;color:#777;text-align:center;pointer-events:none}.empty-timeline.hidden{display:none}.empty-timeline strong{display:block;color:#b8b8b8;font-size:12px;margin-bottom:6px}.empty-timeline span{font-size:10px}
+    .inspector{border:1px solid #262626;border-radius:12px;background:#0d0d0d;padding:15px 14px;overflow:auto;min-width:0}.inspector h2{font-size:12px;margin:0 0 16px;font-weight:600}.section{border-bottom:1px solid #252525;padding:0 0 15px;margin-bottom:14px}.section-title{font-size:10px;font-weight:600;color:#ddd;margin-bottom:8px}.field-label{font-size:9px;color:#888;margin:10px 0 6px;display:block}.control-select,.control-input{height:31px;width:100%;border:1px solid #303030;border-radius:6px;background:#171717;color:#dedede;padding:0 9px;font-size:10px;outline:none}.control-select:focus,.control-input:focus{border-color:#666}.range-row{display:flex;align-items:center;gap:8px}.range-row input[type=range]{width:100%;height:3px;accent-color:#ddd}.range-value{font:9px "DM Mono",monospace;color:#aaa;min-width:32px;text-align:right}.check-row{display:flex;align-items:center;gap:7px;color:#bbb;font-size:10px;cursor:pointer}.check-row input{accent-color:#ff690d}.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}.trim-help{font-size:9px;color:#666;margin-top:6px;line-height:1.45}.export-button{width:100%;height:34px;border:0;border-radius:6px;background:#f0640b;color:#fff;font-size:10px;font-weight:700;cursor:pointer}.export-button:hover{background:#ff7620}.export-button:disabled{opacity:.4;cursor:not-allowed}.secondary-export{width:100%;margin-top:8px;height:30px;border:1px solid #333;border-radius:6px;background:#131313;color:#bbb;font-size:9px;cursor:pointer}.secondary-export:hover{color:#fff;border-color:#666}
+    .bottom{padding:0 20px 16px}.overview-wrap{height:47px;border:1px solid #282828;border-radius:9px;background:#0d0d0d;position:relative;overflow:hidden;cursor:pointer}.overview{width:100%;height:100%;display:block}.overview-window{position:absolute;top:4px;bottom:4px;left:0;width:20%;border:1px solid #8a8a8a;border-radius:6px;background:#ffffff0b;pointer-events:none}.transport{height:55px;display:flex;align-items:center;justify-content:space-between;gap:12px}.time-readout{font:10px "DM Mono",monospace;color:#bdbdbd;min-width:105px}.transport-left,.transport-right{display:flex;align-items:center;gap:9px;min-width:140px}.transport-right{justify-content:flex-end}.transport-center{display:flex;align-items:center;gap:10px}.transport-button{width:33px;height:33px;border:0;border-radius:50%;background:#1a1a1a;color:#aaa;display:grid;place-items:center;cursor:pointer}.transport-button:hover{background:#2a2a2a;color:#fff}.transport-button.play{width:39px;height:39px;background:#fff;color:#111}.transport-button svg{width:14px;height:14px}.speed-select{border:1px solid #303030;background:#141414;color:#aaa;border-radius:5px;padding:5px 7px;font-size:9px}.master-wrap{display:flex;align-items:center;gap:7px;color:#858585;font-size:10px}.master-wrap input{width:72px;height:3px;accent-color:#ddd}.export-list{display:grid;gap:7px}.export-item{border:1px solid #252525;border-radius:7px;padding:8px;background:#111}.export-line{display:flex;justify-content:space-between;gap:6px;font-size:9px}.export-line strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.export-status{font-size:8px;color:#888;white-space:nowrap}.export-status.completed{color:#70dcb0}.export-status.failed{color:#ff7f8e}.export-progress{height:2px;background:#262626;margin-top:6px}.export-progress i{height:2px;background:#ff690d;display:block}.download-link{font-size:9px;color:#a9b5ff;text-decoration:none;display:inline-block;margin-top:6px}.download-link:hover{text-decoration:underline}
+    details.quick-convert{margin-top:14px;border:1px solid #292929;border-radius:8px;background:#111;padding:9px}.quick-convert summary{font-size:10px;color:#b9b9b9;cursor:pointer}.quick-form{display:grid;gap:8px;margin-top:10px}.quick-form input[type=file]{font-size:9px;color:#888;width:100%}.quick-form button{height:29px;border:1px solid #353535;border-radius:5px;background:#181818;font-size:9px;cursor:pointer}.quick-note{font-size:9px;color:#686868;line-height:1.4;margin-top:6px}
+    .notice{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;padding:10px 14px;border:1px solid #4a2d2b;border-radius:8px;background:#251412;color:#ffb1a8;font-size:11px;box-shadow:0 8px 28px #0008;display:none;max-width:calc(100vw - 32px)}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.inspector h2{grid-column:span 2}.section{min-width:0}.bottom{padding-top:2px}}
+    @media(max-width:600px){.topbar{padding:0 10px;gap:9px}.project-title{min-width:0;font-size:11px}.save-status,.top-right .avatar{display:none}.top-actions{gap:0}.workspace{padding:10px 9px;gap:9px}.timeline-toolbar{padding:0 9px}.timeline-scroll{min-height:260px}.track-gutter{width:118px;flex-basis:118px}.track-lane{background-image:repeating-linear-gradient(90deg,transparent 0,transparent 39px,#171717 40px,#171717 41px)}.empty-timeline{left:130px}.bottom{padding:0 9px 10px}.transport-left,.transport-right{min-width:auto}.master-wrap span,.master-wrap input{display:none}.transport{gap:4px}.transport-center{gap:5px}.inspector{padding:12px;grid-template-columns:1fr}.inspector h2{grid-column:auto}.section{margin-bottom:10px}.time-readout{min-width:86px;font-size:9px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">C<span>f</span></div>
+      <div class="project-title">Designing to Digital <span class="chevron">⌄</span></div>
+      <nav class="top-actions" aria-label="Editor tools">
+        <button class="icon-button" title="Add audio tracks" id="toolbar-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="icon-button active" title="Play or pause" id="toolbar-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="icon-button" title="Select all tracks" id="select-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/></svg></button>
+        <button class="icon-button" title="Remove selected track" id="delete-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </nav>
+      <div class="top-right"><span class="save-status" id="save-status">Local project</span><div class="avatar">CF</div><button class="share" id="export-top">Export mix</button></div>
+    </header>
+    <main class="workspace">
+      <section class="timeline-panel" aria-label="Audio timeline">
+        <div class="timeline-toolbar">
+          <h1>Multitrack editor <span style="color:#666;font-weight:400">/</span> <span id="track-count" style="color:#999;font-weight:400">0 tracks</span></h1>
+          <div class="timeline-tools">
+            <button class="subtle-button" id="zoom-out" title="Zoom out">−</button>
+            <button class="subtle-button" id="zoom-in" title="Zoom in">+</button>
+            <button class="add-track" id="add-track"><strong>＋</strong> Add tracks</button>
+          </div>
+        </div>
+        <input id="audio-files" type="file" accept=".mp3,.mp4,.webm,audio/*,video/mp4,video/webm" multiple hidden>
+        <div class="timeline-scroll" id="timeline-scroll">
+          <div class="timeline-stage" id="timeline-stage">
+            <div class="ruler-row"><div class="track-gutter"></div><div class="ruler" id="ruler"></div></div>
+            <div class="track-lanes" id="track-lanes"></div>
+            <div class="playhead" id="playhead"></div>
+            <div class="empty-timeline" id="empty-timeline"><div><strong>Start building your mix</strong><span>Drop audio files here or choose “Add tracks” to create your first lane.</span></div></div>
+          </div>
+        </div>
+      </section>
+      <aside class="inspector">
+        <h2>Episode General</h2>
+        <div class="section">
+          <div class="section-title">Playback speed</div>
+          <select class="control-select" id="playback-speed"><option value="1">▶　1× — Standard</option><option value="0.75">0.75× — Slow</option><option value="1.25">1.25× — Fast</option><option value="1.5">1.5× — Faster</option></select>
+        </div>
+        <div class="section">
+          <div class="section-title">Sound levels</div>
+          <label class="field-label" for="master-volume">Master volume</label>
+          <div class="range-row"><input id="master-volume" type="range" min="0" max="1.5" step="0.01" value="1"><span class="range-value" id="master-value">100%</span></div>
+          <label class="field-label" for="track-volume-inspector">Selected track</label>
+          <div class="range-row"><input id="track-volume-inspector" type="range" min="0" max="2" step="0.01" value="1"><span class="range-value" id="track-volume-value">100%</span></div>
+        </div>
+        <div class="section">
+          <div class="section-title">Background noise</div>
+          <label class="check-row"><input id="noise-reduction" type="checkbox"> Reduce background noise on export</label>
+          <div class="trim-help">FFmpeg applies a light noise profile filter to each track.</div>
+        </div>
+        <div class="section">
+          <div class="section-title">Effects</div>
+          <select class="control-select" id="mix-effect"><option value="none">No effect</option><option value="voice">Voice clarity</option><option value="warm">Warmth</option></select>
+        </div>
+        <div class="section">
+          <div class="section-title">Mix export</div>
+          <label class="field-label" for="mix-format">Format</label>
+          <select class="control-select" id="mix-format"><option value="mp3">MP3 · High quality</option><option value="wav">WAV · Lossless</option><option value="webm">WebM · Opus</option></select>
+          <label class="field-label">Export range · optional</label>
+          <div class="field-pair"><input class="control-input" id="trim-start" placeholder="Start 00:00:00"><input class="control-input" id="trim-end" placeholder="End / duration"></div>
+          <select class="control-select" id="trim-mode" style="margin-top:7px"><option value="end">End timestamp</option><option value="duration">Duration from start</option></select>
+          <div class="trim-help">Track offsets and volumes are included in the mixed file.</div>
+          <button class="export-button" id="export-mix" disabled>Export mix <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="section">
+          <div class="section-title">Recent exports</div>
+          <div class="export-list" id="export-list"><div class="trim-help">Completed exports will appear here.</div></div>
+          <details class="quick-convert">
+            <summary>Single-file converter</summary>
+            <form class="quick-form" id="convert-form">
+              <input type="file" name="file" accept=".mp4,.webm,.mp3" required>
+              <select class="control-select" name="output_format"><option value="mp4">MP4 · H.264</option><option value="webm">WebM · VP9</option><option value="mp3">MP3 · audio</option></select>
+              <select class="control-select" name="resolution"><option value="original">Original resolution</option><option value="1080p">1080p</option><option value="720p">720p</option><option value="480p">480p</option></select>
+              <input class="control-input" name="start_time" placeholder="Start · optional">
+              <input class="control-input" name="end_time" placeholder="End time · optional">
+              <button type="submit">Convert single file</button>
+            </form>
+            <div class="quick-note">Keeps the original trim and video conversion workflow available.</div>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <footer class="bottom">
+      <div class="overview-wrap" id="overview-wrap" title="Click to seek"><canvas class="overview" id="overview"></canvas><div class="overview-window" id="overview-window"></div></div>
+      <div class="transport">
+        <div class="transport-left"><div class="time-readout"><span id="time-current">00:00</span> <span style="color:#666">/</span> <span id="time-total">00:00</span></div></div>
+        <div class="transport-center">
+          <button class="transport-button" id="skip-back" aria-label="Back five seconds"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12l-8-6zm10 0v12l-8-6z"/></svg></button>
+          <button class="transport-button play" id="play" aria-label="Play"><svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="transport-button" id="skip-forward" aria-label="Forward five seconds"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8-6zM3 6v12l8-6z"/></svg></button>
+        </div>
+        <div class="transport-right"><label class="master-wrap"><span>−</span><input id="bottom-volume" type="range" min="0" max="1.5" step="0.01" value="1"><span>＋</span></label></div>
+      </div>
+    </footer>
+  </div>
+  <div class="notice" id="notice" role="alert"></div>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const filePicker = $("#audio-files");
+    const tracks = [];
+    const exports = [];
+    const colors = ["#ff690d", "#8c43ff", "#e81d65", "#12a9a0", "#4288ff", "#d0a323"];
+    let gutterWidth = 145;
+    let pixelsPerSecond = 45;
+    let selectedTrackId = null;
+    let playhead = 0;
+    let playing = false;
+    let audioContext = null;
+    let playbackSources = [];
+    let playbackStartedAt = 0;
+    let playbackFrom = 0;
+    let frameId = null;
+    let masterVolume = 1;
+    let noticeTimeout = null;
+    let dragState = null;
+
+    function formatTime(seconds) {
+      const value = Math.max(0, Math.floor(seconds || 0));
+      const hours = Math.floor(value / 3600);
+      const minutes = Math.floor(value % 3600 / 60);
+      const remaining = value % 60;
+      return hours ? `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}` : `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function projectDuration() {
+      return Math.max(0, ...tracks.map(track => track.offset + track.duration));
+    }
+    function showNotice(message) {
+      const box = $("#notice");
+      box.textContent = message;
+      box.style.display = "block";
+      clearTimeout(noticeTimeout);
+      noticeTimeout = setTimeout(() => { box.style.display = "none"; }, 5000);
+    }
+    function audioCtx() {
+      if (!audioContext) {
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) throw new Error("Audio preview is not supported by this browser.");
+        audioContext = new Context();
+      }
+      return audioContext;
+    }
+
+    async function addFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      if (tracks.length + files.length > 12) { showNotice("A project can contain up to 12 tracks."); return; }
+      const accepted = files.filter(file => /\.(mp3|mp4|webm)$/i.test(file.name));
+      if (accepted.length !== files.length) showNotice("Some files were skipped. Add MP3, MP4, or WebM audio files.");
+      for (const file of accepted) {
+        if (file.size > 250 * 1024 * 1024) { showNotice(`${file.name} is larger than the 250 MB upload limit.`); continue; }
+        try {
+          const buffer = await audioCtx().decodeAudioData(await file.arrayBuffer());
+          const peaks = buildPeaks(buffer.getChannelData(0), 1800);
+          const track = {
+            id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+            file,
+            name: file.name,
+            color: colors[tracks.length % colors.length],
+            buffer,
+            peaks,
+            duration: buffer.duration,
+            offset: 0,
+            volume: 1,
+            muted: false,
+            solo: false
+          };
+          tracks.push(track);
+          selectedTrackId = track.id;
+        } catch (error) {
+          showNotice(`Could not decode ${file.name}. Try a supported audio codec.`);
+        }
+      }
+      render();
+      $("#save-status").textContent = "Local project · unsaved";
+    }
+    function buildPeaks(samples, count) {
+      const peaks = new Float32Array(count);
+      const step = Math.max(1, Math.floor(samples.length / count));
+      let maximum = 0;
+      for (let i = 0; i < count; i++) {
+        let peak = 0;
+        const start = i * step;
+        const end = Math.min(samples.length, start + step);
+        for (let j = start; j < end; j++) peak = Math.max(peak, Math.abs(samples[j]));
+        peaks[i] = peak;
+        maximum = Math.max(maximum, peak);
+      }
+      if (maximum > 0) for (let i = 0; i < count; i++) peaks[i] /= maximum;
+      return peaks;
+    }
+    function render() {
+      gutterWidth = window.innerWidth <= 600 ? 118 : 145;
+      const total = projectDuration();
+      const timelineWidth = Math.max(900, (total + 5) * pixelsPerSecond);
+      const stageWidth = gutterWidth + timelineWidth;
+      const stage = $("#timeline-stage");
+      stage.style.width = `${stageWidth}px`;
+      stage.style.minHeight = `${31 + Math.max(132, tracks.length * 132)}px`;
+      const ruler = $("#ruler");
+      ruler.style.width = `${timelineWidth}px`;
+      ruler.style.setProperty("--tick-width", `${pixelsPerSecond * 10}px`);
+      const tickCount = Math.ceil(Math.max(total, timelineWidth / pixelsPerSecond) / 10);
+      ruler.innerHTML = Array.from({length: tickCount + 1}, (_, index) =>
+        `<span class="ruler-label" style="left:${index * pixelsPerSecond * 10}px">${formatTime(index * 10)}</span>`
+      ).join("");
+      $("#track-count").textContent = `${tracks.length} ${tracks.length === 1 ? "track" : "tracks"}`;
+      $("#empty-timeline").classList.toggle("hidden", tracks.length > 0);
+      $("#export-mix").disabled = tracks.length === 0;
+      $("#time-total").textContent = formatTime(total);
+      $("#track-lanes").innerHTML = tracks.map((track, index) => {
+        const width = Math.max(28, track.duration * pixelsPerSecond);
+        const selected = track.id === selectedTrackId;
+        return `<div class="track-row" style="width:${stageWidth}px">
+          <div class="track-gutter row-gutter">
+            <div class="track-id"><span class="grip">⠿</span><span class="track-name" title="${escapeHtml(track.name)}">Track ${index + 1}</span></div>
+            <div class="track-actions">
+              <button class="tiny-button ${track.muted ? "enabled" : ""}" data-action="mute" data-id="${track.id}" title="Mute track">M</button>
+              <button class="tiny-button ${track.solo ? "enabled" : ""}" data-action="solo" data-id="${track.id}" title="Solo track">S</button>
+              <input class="track-volume" data-action="volume" data-id="${track.id}" type="range" min="0" max="2" step="0.01" value="${track.volume}" aria-label="Track ${index + 1} volume">
+              <button class="tiny-button remove-track" data-action="remove" data-id="${track.id}" title="Remove track">×</button>
+            </div>
+          </div>
+          <div class="track-lane" style="width:${timelineWidth}px">
+            <div class="clip ${selected ? "selected" : ""} ${track.muted ? "muted" : ""}" data-clip="${track.id}" style="--clip-color:${track.color};left:${track.offset * pixelsPerSecond}px;width:${width}px">
+              <canvas class="wave-canvas" id="wave-${track.id}"></canvas>
+              <span class="clip-name">${escapeHtml(track.name)}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      $("#playhead").style.left = `${gutterWidth + playhead * pixelsPerSecond}px`;
+      $("#playhead").style.display = tracks.length ? "block" : "none";
+      $("#overview-window").style.width = `${Math.max(4, Math.min(100, total ? 100 * Math.min(1, 16 / total) : 100))}%`;
+      requestAnimationFrame(() => {
+        tracks.forEach(track => drawWave(track));
+        drawOverview();
+      });
+      syncInspector();
+      applyGains();
+    }
+    function drawWave(track) {
+      const canvas = $(`#wave-${CSS.escape(track.id)}`);
+      if (!canvas) return;
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * ratio);
+      canvas.height = Math.round(bounds.height * ratio);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(ratio, ratio);
+      const center = bounds.height / 2 + 5;
+      const available = bounds.height - 32;
+      const color = track.color;
+      ctx.fillStyle = color;
+      const count = Math.max(1, Math.floor(bounds.width / 3));
+      for (let i = 0; i < count; i++) {
+        const peakIndex = Math.floor(i / count * track.peaks.length);
+        const peak = track.peaks[peakIndex] || 0;
+        const height = Math.max(1, peak * available);
+        ctx.globalAlpha = .9;
+        ctx.fillRect(i * 3, center - height / 2, 1.5, height);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function drawOverview() {
+      const canvas = $("#overview");
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * ratio);
+      canvas.height = Math.round(bounds.height * ratio);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(ratio, ratio);
+      ctx.clearRect(0, 0, bounds.width, bounds.height);
+      if (!tracks.length) return;
+      for (let x = 0; x < bounds.width; x++) {
+        const time = x / bounds.width * projectDuration();
+        let peak = 0;
+        for (const track of tracks) {
+          if (time < track.offset || time > track.offset + track.duration || track.muted) continue;
+          const index = Math.floor((time - track.offset) / track.duration * track.peaks.length);
+          peak = Math.max(peak, track.peaks[index] || 0);
+        }
+        const half = Math.max(1, peak * bounds.height * .36);
+        ctx.fillStyle = tracks[0].color;
+        ctx.fillRect(x, bounds.height / 2 - half, 1, half * 2);
+      }
+    }
+    function syncInspector() {
+      const track = tracks.find(item => item.id === selectedTrackId);
+      $("#track-volume-inspector").disabled = !track;
+      $("#track-volume-inspector").value = track ? track.volume : 1;
+      $("#track-volume-value").textContent = track ? `${Math.round(track.volume * 100)}%` : "—";
+    }
+    function applyGains() {
+      if (!audioContext) return;
+      const hasSolo = tracks.some(track => track.solo);
+      for (const entry of playbackSources) {
+        const active = !entry.track.muted && (!hasSolo || entry.track.solo);
+        entry.gain.gain.setTargetAtTime(active ? entry.track.volume * masterVolume : 0, audioContext.currentTime, .02);
+      }
+    }
+    function setTrackVolume(id, value) {
+      const track = tracks.find(item => item.id === id);
+      if (!track) return;
+      track.volume = Number(value);
+      syncInspector();
+      applyGains();
+      const readout = document.querySelector(`[data-action="volume"][data-id="${CSS.escape(id)}"]`);
+      if (readout) readout.value = track.volume;
+      $("#track-volume-value").textContent = `${Math.round(track.volume * 100)}%`;
+    }
+    function updatePlayhead(value) {
+      const max = projectDuration();
+      playhead = Math.max(0, Math.min(value, max || value));
+      $("#playhead").style.left = `${gutterWidth + playhead * pixelsPerSecond}px`;
+      $("#time-current").textContent = formatTime(playhead);
+      const width = $("#overview-wrap").clientWidth;
+      if (max > 0) $("#overview-window").style.left = `${Math.max(0, Math.min(width - 30, playhead / max * width - 15))}px`;
+    }
+    function stopPlayback() {
+      if (audioContext && playing) {
+        playhead = Math.min(projectDuration(), playbackFrom + (audioContext.currentTime - playbackStartedAt) * Number($("#playback-speed").value));
+      }
+      playing = false;
+      playbackSources.forEach(entry => { try { entry.source.stop(); } catch (_) {} });
+      playbackSources = [];
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = null;
+      $("#play-icon").innerHTML = '<path d="M8 5v14l11-7z"/>';
+      $("#toolbar-play").classList.add("active");
+      updatePlayhead(playhead);
+    }
+    async function startPlayback() {
+      if (!tracks.length) return;
+      try {
+        const ctx = audioCtx();
+        await ctx.resume();
+        const duration = projectDuration();
+        if (playhead >= duration) playhead = 0;
+        const speed = Number($("#playback-speed").value);
+        playbackFrom = playhead;
+        playbackStartedAt = ctx.currentTime;
+        const hasSolo = tracks.some(track => track.solo);
+        for (const track of tracks) {
+          if (track.muted || (hasSolo && !track.solo)) continue;
+          const trackTime = Math.max(0, playhead - track.offset);
+          if (trackTime >= track.duration) continue;
+          const source = ctx.createBufferSource();
+          source.buffer = track.buffer;
+          source.playbackRate.value = speed;
+          const gain = ctx.createGain();
+          gain.gain.value = track.volume * masterVolume;
+          source.connect(gain);
+          if ($("#mix-effect").value === "voice") {
+            const high = ctx.createBiquadFilter(); high.type = "highpass"; high.frequency.value = 80;
+            const presence = ctx.createBiquadFilter(); presence.type = "peaking"; presence.frequency.value = 2500; presence.Q.value = 1; presence.gain.value = 2;
+            gain.connect(high); high.connect(presence); presence.connect(ctx.destination);
+          } else if ($("#mix-effect").value === "warm") {
+            const warmth = ctx.createBiquadFilter(); warmth.type = "peaking"; warmth.frequency.value = 180; warmth.Q.value = 1; warmth.gain.value = 2;
+            gain.connect(warmth); warmth.connect(ctx.destination);
+          } else gain.connect(ctx.destination);
+          const wait = Math.max(0, track.offset - playhead);
+          source.start(ctx.currentTime + wait / speed, trackTime);
+          playbackSources.push({source, gain, track});
+        }
+        playing = true;
+        $("#play-icon").innerHTML = '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>';
+        $("#toolbar-play").classList.remove("active");
+        const animate = () => {
+          if (!playing) return;
+          updatePlayhead(playbackFrom + (ctx.currentTime - playbackStartedAt) * speed);
+          if (playhead >= duration) { stopPlayback(); return; }
+          frameId = requestAnimationFrame(animate);
+        };
+        frameId = requestAnimationFrame(animate);
+      } catch (error) { showNotice(error.message); }
+    }
+    function togglePlayback() { if (playing) stopPlayback(); else startPlayback(); }
+    function updateSelection(id) {
+      selectedTrackId = id;
+      render();
+    }
+
+    $("#add-track").addEventListener("click", () => filePicker.click());
+    $("#toolbar-add").addEventListener("click", () => filePicker.click());
+    filePicker.addEventListener("change", event => { addFiles(event.target.files); event.target.value = ""; });
+    $("#timeline-scroll").addEventListener("dragover", event => { event.preventDefault(); });
+    $("#timeline-scroll").addEventListener("drop", event => {
+      event.preventDefault();
+      const files = Array.from(event.dataTransfer.files || []);
+      if (files.length) addFiles(files);
+    });
+    $("#track-lanes").addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+      if (button && button.tagName === "BUTTON") {
+        const track = tracks.find(item => item.id === button.dataset.id);
+        if (!track) return;
+        if (button.dataset.action === "mute") track.muted = !track.muted;
+        if (button.dataset.action === "solo") track.solo = !track.solo;
+        if (button.dataset.action === "remove") {
+          tracks.splice(tracks.indexOf(track), 1);
+          if (selectedTrackId === track.id) selectedTrackId = tracks[0]?.id || null;
+        } else selectedTrackId = track.id;
+        render();
+        return;
+      }
+      const clip = event.target.closest("[data-clip]");
+      if (clip) updateSelection(clip.dataset.clip);
+    });
+    $("#track-lanes").addEventListener("input", event => {
+      if (event.target.dataset.action === "volume") setTrackVolume(event.target.dataset.id, event.target.value);
+    });
+    $("#track-lanes").addEventListener("pointerdown", event => {
+      const clip = event.target.closest("[data-clip]");
+      if (!clip || event.target.closest("button,input")) return;
+      const track = tracks.find(item => item.id === clip.dataset.clip);
+      if (!track) return;
+      selectedTrackId = track.id;
+      dragState = {track, clip, x: event.clientX, offset: track.offset};
+      clip.setPointerCapture(event.pointerId);
+      clip.addEventListener("pointermove", moveClip);
+      clip.addEventListener("pointerup", finishClip, {once:true});
+      clip.addEventListener("pointercancel", finishClip, {once:true});
+    });
+    function moveClip(event) {
+      if (!dragState) return;
+      const delta = (event.clientX - dragState.x) / pixelsPerSecond;
+      const offset = Math.max(0, Math.round((dragState.offset + delta) * 4) / 4);
+      dragState.track.offset = offset;
+      dragState.clip.style.left = `${offset * pixelsPerSecond}px`;
+      updatePlayhead(playhead);
+    }
+    function finishClip(event) {
+      if (!dragState) return;
+      event.currentTarget.removeEventListener("pointermove", moveClip);
+      dragState = null;
+      render();
+    }
+    $("#timeline-stage").addEventListener("click", event => {
+      if (event.target.closest("[data-clip]")) return;
+      const bounds = $("#timeline-stage").getBoundingClientRect();
+      const x = event.clientX - bounds.left - gutterWidth;
+      if (x >= 0) updatePlayhead(x / pixelsPerSecond);
+    });
+    $("#play").addEventListener("click", togglePlayback);
+    $("#toolbar-play").addEventListener("click", togglePlayback);
+    $("#skip-back").addEventListener("click", () => updatePlayhead(playhead - 5));
+    $("#skip-forward").addEventListener("click", () => updatePlayhead(playhead + 5));
+    $("#zoom-in").addEventListener("click", () => { pixelsPerSecond = Math.min(140, pixelsPerSecond * 1.25); render(); });
+    $("#zoom-out").addEventListener("click", () => { pixelsPerSecond = Math.max(12, pixelsPerSecond / 1.25); render(); });
+    $("#select-all").addEventListener("click", () => showNotice(tracks.length ? `${tracks.length} tracks selected in the mix.` : "Add a track to begin."));
+    $("#delete-track").addEventListener("click", () => {
+      const index = tracks.findIndex(track => track.id === selectedTrackId);
+      if (index < 0) return;
+      tracks.splice(index, 1);
+      selectedTrackId = tracks[0]?.id || null;
+      render();
+    });
+    $("#track-volume-inspector").addEventListener("input", event => {
+      if (selectedTrackId) setTrackVolume(selectedTrackId, event.target.value);
+    });
+    $("#master-volume").addEventListener("input", event => {
+      masterVolume = Number(event.target.value);
+      $("#bottom-volume").value = masterVolume;
+      $("#master-value").textContent = `${Math.round(masterVolume * 100)}%`;
+      applyGains();
+    });
+    $("#bottom-volume").addEventListener("input", event => {
+      masterVolume = Number(event.target.value);
+      $("#master-volume").value = masterVolume;
+      $("#master-value").textContent = `${Math.round(masterVolume * 100)}%`;
+      applyGains();
+    });
+    $("#playback-speed").addEventListener("change", () => { if (playing) { stopPlayback(); startPlayback(); } });
+    $("#mix-effect").addEventListener("change", () => { if (playing) { stopPlayback(); startPlayback(); } });
+    $("#overview-wrap").addEventListener("click", event => {
+      if (!projectDuration()) return;
+      const bounds = event.currentTarget.getBoundingClientRect();
+      updatePlayhead((event.clientX - bounds.left) / bounds.width * projectDuration());
+    });
+    $("#timeline-scroll").addEventListener("click", event => {
+      if (event.target.closest("[data-clip]") || event.target.closest(".track-gutter")) return;
+      const bounds = $("#timeline-stage").getBoundingClientRect();
+      const x = event.clientX - bounds.left - gutterWidth;
+      if (x >= 0) updatePlayhead(x / pixelsPerSecond);
+    });
+
+    async function submitMix() {
+      if (!tracks.length) return;
+      const button = $("#export-mix");
+      button.disabled = true;
+      button.textContent = "Preparing mix…";
+      try {
+        const data = new FormData();
+        tracks.forEach(track => data.append("files", track.file, track.file.name));
+        data.set("track_settings", JSON.stringify(tracks.map(track => ({offset:track.offset, volume:track.volume}))));
+        data.set("output_format", $("#mix-format").value);
+        data.set("start_time", $("#trim-start").value);
+        data.set("end_time", $("#trim-end").value);
+        data.set("end_mode", $("#trim-mode").value);
+        data.set("noise_reduction", $("#noise-reduction").checked ? "true" : "false");
+        data.set("effect", $("#mix-effect").value);
+        const response = await fetch("/api/jobs/mix", {method:"POST", body:data});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Could not create the mix.");
+        exports.unshift(result);
+        exports.splice(8);
+        renderExports();
+        pollExport(result);
+      } catch (error) { showNotice(error.message); }
+      finally { button.disabled = tracks.length === 0; button.innerHTML = 'Export mix <span aria-hidden="true">→</span>'; }
+    }
+    $("#export-mix").addEventListener("click", submitMix);
+    $("#export-top").addEventListener("click", submitMix);
+
+    $("#convert-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      data.set("file", form.elements.file.files[0]);
+      data.set("end_mode", "end");
+      try {
+        const response = await fetch("/api/jobs", {method:"POST", body:data});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Could not create the conversion.");
+        exports.unshift(result);
+        exports.splice(8);
+        renderExports();
+        pollExport(result);
+        form.reset();
+      } catch (error) { showNotice(error.message); }
+    });
+    async function pollExport(job) {
+      try {
+        const response = await fetch(`/api/jobs/${job.id}`);
+        if (!response.ok) throw new Error("Could not retrieve export status.");
+        Object.assign(job, await response.json());
+        renderExports();
+        if (job.status === "Queued" || job.status === "Processing") setTimeout(() => pollExport(job), 900);
+      } catch (error) {
+        job.status = "Failed";
+        job.error = error.message;
+        renderExports();
+      }
+    }
+    function renderExports() {
+      $("#export-list").innerHTML = exports.length ? exports.map(job => {
+        const status = job.status.toLowerCase();
+        return `<div class="export-item">
+          <div class="export-line"><strong title="${escapeHtml(job.output_filename)}">${escapeHtml(job.output_filename)}</strong><span class="export-status ${status}">${escapeHtml(job.status)}</span></div>
+          ${job.status === "Failed" ? `<div class="trim-help">${escapeHtml(job.error || "Export failed.")}</div>` : ""}
+          <div class="export-progress"><i style="width:${job.progress}%"></i></div>
+          ${job.status === "Completed" ? `<a class="download-link" href="/api/jobs/${job.id}/download">↓ Download · ${formatBytes(job.output_size)}</a>` : `<div class="trim-help">${job.progress}% · ${job.status === "Failed" ? "Check settings" : "Rendering"}</div>`}
+        </div>`;
+      }).join("") : '<div class="trim-help">Completed exports will appear here.</div>';
+    }
+    function formatBytes(size) {
+      if (!size) return "0 B";
+      return size < 1024 * 1024 ? `${(size / 1024).toFixed(0)} KB` : `${(size / 1024 / 1024).toFixed(1)} MB`;
+    }
+    window.addEventListener("resize", () => { tracks.forEach(drawWave); drawOverview(); });
+    document.addEventListener("keydown", event => {
+      if ((event.key === " " || event.code === "Space") && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+        event.preventDefault(); togglePlayback();
+      } else if ((event.key === "Delete" || event.key === "Backspace") && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+        $("#delete-track").click();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>
