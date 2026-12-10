@@ -50,6 +50,12 @@ The timeline supports up to 12 tracks, per-track mute and solo controls, master 
 
 The sidebar provides export formats, trimming modes, recent job progress, and a quick single-file converter.
 
+### Azure AKS monitoring
+
+![Azure Container Insights and AKS monitoring](docs/aks-container-insights-monitoring.png)
+
+Azure Container Insights provides AKS workload visibility, pod and controller log counts, cluster networking metrics, and load balancer monitoring for the ClipForge deployment.
+
 ---
 
 ## Architecture
@@ -450,6 +456,7 @@ clipforge-media-studio/
 │       └── index.html          # Browser-based editor
 ├── docs/
 │   ├── arch.png                # Azure AKS architecture diagram
+│   ├── aks-container-insights-monitoring.png
 │   ├── Screenshot 2026-12-10 112542.png
 │   └── Screenshot 2026-12-10 113443.png
 ├── infra/
